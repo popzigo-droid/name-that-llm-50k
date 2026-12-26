@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-fingerprint-kit"
+version = "1.0.0"
+description = "Pure-Python and optional NumPy/scikit-learn stylometric authorship attribution kit for the Kaggle Name That LLM competition (18 frontier LLMs, Balanced Accuracy)."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+ml = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "pandas>=2.0",
+    "pyarrow>=12.0",
+    "scikit-learn>=1.3",
+    "lightgbm>=4.0",
+]
+dev = [
+    "pytest>=7.0",
+]
+
+[project.scripts]
+llm-fingerprint-cv = "llm_fingerprint_kit.cv_pipeline:main"
+
+[tool.setuptools.packages.find]
+include = ["llm_fingerprint_kit*"]
